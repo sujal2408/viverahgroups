@@ -120,7 +120,7 @@ transition:background-color .25s,color .25s;
 @media(max-width:480px){.nav-cta{display:none}}
 html.menu-lock{overflow:hidden}
 
-/* ---------- Footer with business details (NAP) ---------- */
+
 /* Social links below contact form */
 .contact-socials{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
 .social-label{margin:0 0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
@@ -135,6 +135,8 @@ html.menu-lock{overflow:hidden}
 .social-link{justify-content:center;padding:11px 7px}
 .social-link span{font-size:11px}
 }
+
+/* ---------- Footer with business details (NAP) ---------- */
 .footer{padding:56px max(7vw,70px) 40px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;align-items:start;color:var(--charcoal)}
 .footer-brand{font-family:"DM Serif Display",serif;font-size:34px;line-height:1;margin:0;font-weight:400}
 .footer-tag{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6;max-width:320px}
