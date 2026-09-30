@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Viverah Groups sitemap. Add each new public page here (absolute https://viverahgroups.com URL, no www).
+     property?id=... pages are left out on purpose: they show sample data and are set to noindex. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://viverahgroups.com/</loc>
+    <lastmod>2026-09-30</lastmod>
+  </url>
+</urlset>

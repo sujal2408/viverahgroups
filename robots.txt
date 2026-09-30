@@ -1,0 +1,5 @@
+# Viverah Groups — https://viverahgroups.com
+User-agent: *
+Allow: /
+
+Sitemap: https://viverahgroups.com/sitemap.xml
