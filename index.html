@@ -380,9 +380,9 @@ Viverah Groups partners with developers to turn residential inventory into quali
 <div class="contact-box reveal">
 <div><div class="eyebrow" style="color:#b3aea6">08 — LET'S TALK</div><h2 class="display">Developers have inventory.<br>Buyers have questions.<br><em>Viverah Groups connects the two.</em></h2>
 <p class="contact-direct">Call <a href="tel:+917013867865">+91&nbsp;70138&nbsp;67865</a><br>Email <a href="mailto:viverahgroups@gmail.com">viverahgroups@gmail.com</a><br>Open all days, 10:00 am – 7:00 pm · Bengaluru</p></div>
-<form class="form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" id="contactForm">
+<form class="form" name="contact" method="POST" action="/" data-netlify="true" netlify data-netlify-honeypot="bot-field" id="contactForm">
 <input type="hidden" name="form-name" value="contact">
-<input type="hidden" name="recipient" value="viverahgroups@gmail.com">
+<input type="hidden" name="subject" value="New Viverah Groups Website Enquiry">
 <p class="hp"><label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <input type="text" name="name" placeholder="Name" autocomplete="name" aria-label="Name" required>
 <input name="phone" type="tel" placeholder="Phone" autocomplete="tel" aria-label="Phone" required>
@@ -469,16 +469,28 @@ const track = document.getElementById('track');
 document.getElementById('next').onclick = () => track.scrollBy({ left: Math.min(track.clientWidth * .82, 760), behavior: 'smooth' });
 document.getElementById('prev').onclick = () => track.scrollBy({ left: -Math.min(track.clientWidth * .82, 760), behavior: 'smooth' });
 
-/* Contact form → Netlify Forms (falls back to a normal POST without JS) */
+/* Contact form → Netlify Forms */
 const form = document.getElementById('contactForm');
 const status = document.getElementById('contactStatus');
-form.addEventListener('submit', e => {
-e.preventDefault();
-if (!form.reportValidity()) return;
-status.textContent = 'Sending…';
-fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() })
-.then(r => { if (!r.ok) throw new Error(r.status); status.textContent = 'Thank you — Viverah Groups will call you shortly.'; form.reset(); })
-.catch(() => { status.innerHTML = 'Something went wrong. Please call <a href="tel:+917013867865">+91&nbsp;70138&nbsp;67865</a> or email <a href="mailto:viverahgroups@gmail.com">viverahgroups@gmail.com</a>.'; });
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form.reportValidity()) return;
+  status.textContent = 'Sending…';
+  const body = new URLSearchParams();
+  new FormData(form).forEach((value, key) => body.append(key, value));
+  try {
+    const response = await fetch(form.action || '/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+      credentials: 'same-origin'
+    });
+    if (!response.ok) throw new Error('Netlify form submission failed: ' + response.status);
+    form.reset();
+    status.textContent = 'Thank you — Viverah Groups will call you shortly.';
+  } catch (error) {
+    status.innerHTML = 'Something went wrong. Please call <a href="tel:+917013867865">+91&nbsp;70138&nbsp;67865</a> or email <a href="mailto:viverahgroups@gmail.com">viverahgroups@gmail.com</a>.';
+  }
 });
 });
 
