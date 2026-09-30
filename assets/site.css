@@ -121,6 +121,20 @@ transition:background-color .25s,color .25s;
 html.menu-lock{overflow:hidden}
 
 /* ---------- Footer with business details (NAP) ---------- */
+/* Social links below contact form */
+.contact-socials{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.social-label{margin:0 0 16px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.social-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.social-link{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--line);color:var(--charcoal);text-decoration:none;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.social-link:hover{border-color:currentColor;background:rgba(0,0,0,.025);transform:translateY(-1px)}
+.social-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.social-link .social-fill{fill:currentColor;stroke:none}
+.social-link span{font-size:13px}
+@media(max-width:600px){
+.social-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.social-link{justify-content:center;padding:11px 7px}
+.social-link span{font-size:11px}
+}
 .footer{padding:56px max(7vw,70px) 40px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px;align-items:start;color:var(--charcoal)}
 .footer-brand{font-family:"DM Serif Display",serif;font-size:34px;line-height:1;margin:0;font-weight:400}
 .footer-tag{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.6;max-width:320px}
